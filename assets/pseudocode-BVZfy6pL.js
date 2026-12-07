@@ -1,0 +1,2 @@
+function e(e){let t=e.replace(/^\n+|\s+$/g,``).split(`
+`),n=Math.min(...t.filter(e=>e.trim()).map(e=>e.length-e.trimStart().length));return t.map(e=>{let t=e.length-e.trimStart().length-n,r=e.trim().match(/^(.*?)\s+@([\w-]+)$/);return{text:r?r[1]:e.trim(),indent:Math.max(0,Math.round(t/2)),...r?{id:r[2]}:{}}})}export{e as t};

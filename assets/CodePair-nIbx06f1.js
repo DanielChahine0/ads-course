@@ -1,0 +1,1 @@
+import{t as e}from"./ch08a.module-BZRH72sB.js";import{x as t}from"./index-JnDsQRys.js";var n=t();function r({children:t,wide:r=!1}){return(0,n.jsx)(`div`,{className:r?`wide ${e.codePair} ${e.codePairWide}`:e.codePair,children:t})}export{r as t};

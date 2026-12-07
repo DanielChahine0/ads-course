@@ -1,0 +1,1 @@
+import{Gt as e,qt as t}from"./index-JnDsQRys.js";var n=t(e(),1);function r(e=640){let t=(0,n.useRef)(null),[r,i]=(0,n.useState)(e);return(0,n.useLayoutEffect)(()=>{let n=t.current;if(!n)return;i(n.clientWidth||e);let r=new ResizeObserver(e=>{let t=e[0]?.contentRect.width;t&&i(Math.round(t))});return r.observe(n),()=>r.disconnect()},[e]),[t,r]}export{r as t};

@@ -1,0 +1,9 @@
+import{t as e}from"./pseudocode-BVZfy6pL.js";var t=e(`
+procedure Increment(A)
+  i ← 0                                   @init
+  while i < B and A[i] = 1 do             @test
+    A[i] ← 0 ;  i ← i + 1                 @reset
+  end-while
+  if i < B then A[i] ← 1                  @set
+end                                       @end
+`);function n(e){return e.reduce((e,t)=>e+t,0)}function r(e,t){return Array.from({length:t},(t,n)=>e>>n&1)}function i(e){return e.reduce((e,t,n)=>e+t*2**n,0)}function a(e){let t=[...e],n=[],r=0;for(;r<t.length&&t[r]===1;)t[r]=0,n.push(r),r++;return r<t.length&&(t[r]=1,n.push(r)),{bits:t,cost:n.length,flips:n}}function o(e){let t=e.length,n=[...e],r=[],a=[],o=(e,t,i)=>a.push({line:e,note:t,state:{bits:[...n],i,flipped:[...r]}});o(`init`,`Start at the low-order bit: $i = 0$. The counter holds ${i(n)}.`,0);let s=0;for(;;){let e=s<t&&n[s]===1;if(o(`test`,e?`$A[${s}] = 1$, so the carry continues.`:s<t?`$A[${s}] = 0$, so the loop stops.`:`$i = B$: every bit was 1.`,s),!e)break;n[s]=0,r.push(s),o(`reset`,`Flip bit ${s} from 1 to 0 and move left. That is flip number ${r.length}.`,s),s++}return s<t&&(n[s]=1,r.push(s),o(`set`,`Flip bit ${s} from 0 to 1. This is the only 0-to-1 flip of the Increment.`,s)),o(`end`,`Done. Actual cost $c = ${r.length}$ bit flips; the counter now holds ${i(n)}.`),a}function s(e,t){let i=r(0,t),o=[i],s=[];for(let t=0;t<e;t++){let e=n(i),r=a(i);i=r.bits,o.push(i);let c=n(i);s.push({label:String(t+1),actual:r.cost,phi:c,amortized:r.cost+c-e})}return{states:o,records:s}}function c(e,t){return Math.floor(e/2**t)}export{o as a,r as c,a as i,c as n,n as o,i as r,s,t};
